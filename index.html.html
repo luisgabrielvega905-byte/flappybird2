@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Bird — VS Code Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell" aria-label="Juego de Flappy Bird">
+    <header class="hud">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>FLAPPY BIRD</h1>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <span class="stat-label">PUNTOS</span>
+          <strong id="score" class="stat-value">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">RÉCORD</span>
+          <strong id="best-score" class="stat-value">0</strong>
+        </div>
+        <button id="sound-btn" class="icon-btn" type="button" aria-label="Activar o desactivar sonido" title="Sonido (M)">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" width="420" height="600"></canvas>
+
+      <div id="start-overlay" class="overlay">
+        <div class="overlay-card">
+          <h2>¿Listo para volar?</h2>
+          <p>Presiona <strong>Espacio</strong>, <strong>Flecha arriba</strong> o <strong>haz clic / toca</strong> la pantalla para aletear.</p>
+          <p class="sub-hint">Tip: también puedes usar <strong>P</strong> para pausar.</p>
+          <button id="start-btn" class="primary-btn" type="button">Iniciar juego</button>
+        </div>
+      </div>
+
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h2>Pausa</h2>
+          <p>Presiona <strong>P</strong> o haz clic en continuar.</p>
+          <button id="resume-btn" class="primary-btn" type="button">Continuar</button>
+        </div>
+      </div>
+
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h2>¡Game Over!</h2>
+          <div class="summary-grid">
+            <div>
+              <span>Puntaje</span>
+              <strong id="final-score">0</strong>
+            </div>
+            <div>
+              <span>Mejor puntaje</span>
+              <strong id="final-best">0</strong>
+            </div>
+          </div>
+          <p id="new-record-badge" class="badge hidden">¡Nuevo récord!</p>
+          <button id="restart-btn" class="primary-btn" type="button">Jugar de nuevo</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="controls-bar">
+      <span><strong>Espacio / Clic:</strong> Saltar</span>
+      <span><strong>P:</strong> Pausar</span>
+      <span><strong>M:</strong> Sonido</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
